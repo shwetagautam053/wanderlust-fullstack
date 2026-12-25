@@ -1,0 +1,213 @@
+<% layout("layouts/boilerplate") %>
+
+<style>
+  #filters {
+    display: flex;
+    align-items: center;
+  }
+
+  .filter-list {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .filter {
+    text-align: center;
+    margin-right: 2rem;
+    margin-top: 2rem;
+    opacity: 0.8;
+  }
+
+  .filter:hover {
+    opacity: 1;
+    cursor: pointer;
+  }
+
+  .tax-info {
+    display: none;
+  }
+
+  .tax-toggle {
+    border: 1px solid black;
+    border-radius: 1rem;
+    padding: 1rem;
+    margin-left: auto;
+    margin-top: 2rem;
+    flex-shrink: 0;
+  }
+
+  /* Search bar */
+  .search-inp {
+    width: 16rem;
+    height: 2.75rem;
+    border-radius: 2rem;
+    text-align: center;
+  }
+
+  .search-btn,
+  .search-btn:hover,
+  .search-btn:active {
+    height: 2.75rem;
+    padding: 0 1.25rem;
+    border: none;
+    border-radius: 2rem;
+    background-color: #fe424d !important;
+    color: white !important;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 768px) {
+    #filters {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .tax-toggle {
+      margin-left: 0;
+    }
+  }
+</style>
+
+<!-- Search bar (moved into the navbar by the script below) -->
+<form class="d-flex mx-auto search-form" role="search">
+  <input
+    class="form-control me-2 search-inp"
+    type="search"
+    placeholder="Search destinations"
+    aria-label="Search destinations"
+  />
+  <button class="btn search-btn" type="submit">
+    <i class="fa-solid fa-magnifying-glass"></i> Search
+  </button>
+</form>
+
+<div id="filters">
+  <div class="filter-list">
+    <div class="filter">
+      <div><i class="fa-solid fa-fire"></i></div>
+      <p>Trending</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-bed"></i></div>
+      <p>Rooms</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-tractor"></i></div>
+      <p>Farms</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-mountain"></i></div>
+      <p>Amazing views</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-tree-city"></i></div>
+      <p>Iconic cities</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-umbrella-beach"></i></div>
+      <p>Beach</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-mountain-sun"></i></div>
+      <p>Amazing-View</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-tree"></i></div>
+      <p>Tree</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-cat"></i></div>
+      <p>Pet-friendly</p>
+    </div>
+
+    <div class="filter">
+      <div><i class="fa-solid fa-crown"></i></div>
+      <p>Luxury</p>
+    </div>
+  </div>
+
+  <div class="tax-toggle">
+    <div class="form-check-reverse form-switch">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        role="switch"
+        id="flexSwitchCheckDefault"
+      />
+      <label class="form-check-label" for="flexSwitchCheckDefault">
+        Display total after taxes
+      </label>
+    </div>
+  </div>
+</div>
+
+<div class="listing-grid mt-3">
+  <% for (let listing of allListings) { %>
+    <a href="/listings/<%= listing._id %>" class="listing-link"
+       data-search="<%= listing.title %> <%= listing.location %> <%= listing.country %>">
+      <div class="card col listing-card">
+        <img
+          src="<%= listing.image.url %>"
+          class="card-img-top"
+          alt="listing_image"
+          style="height: 20rem;"
+        />
+        <div class="card-img-overlay"></div>
+        <div class="card-body">
+          <p class="card-text">
+            <b><%= listing.title %></b><br>
+            &#8377; <%= listing.price != null ? listing.price.toLocaleString("en-IN") : "N/A" %> / night
+            <i class="tax-info">&nbsp; &nbsp;+18% GST</i>
+          </p>
+        </div>
+      </div>
+    </a>
+  <% } %>
+</div>
+
+<script>
+  // Tax switch
+  let taxSwitch = document.getElementById("flexSwitchCheckDefault");
+
+  taxSwitch.addEventListener("change", () => {
+    let taxInfo = document.getElementsByClassName("tax-info");
+
+    for (let info of taxInfo) {
+      info.style.display = taxSwitch.checked ? "inline" : "none";
+    }
+  });
+
+  // Search bar
+  let searchForm = document.querySelector(".search-form");
+  let searchInput = searchForm.querySelector(".search-inp");
+
+  // Move the search bar into the navbar, before the right-side links
+  let navMenu = document.querySelector(".navbar-collapse");
+  if (navMenu) {
+    navMenu.insertBefore(searchForm, navMenu.lastElementChild);
+  }
+
+  function filterListings() {
+    let query = searchInput.value.trim().toLowerCase();
+
+    for (let card of document.querySelectorAll(".listing-link")) {
+      let text = card.dataset.search.toLowerCase();
+      card.style.display = text.includes(query) ? "" : "none";
+    }
+  }
+
+  searchForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    filterListings();
+  });
+
+  searchInput.addEventListener("input", filterListings);
+</script>

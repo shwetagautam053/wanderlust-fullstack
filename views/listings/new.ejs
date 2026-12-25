@@ -1,0 +1,190 @@
+<!-- <% layout("layouts/boilerplate") %>
+
+<div class="listing-form">
+  <h3>Create a New Listing</h3>
+
+  <form
+    method="POST"
+    action="/listings"
+    novalidate
+    class="needs-validation"
+    encType="multipart/form-data"
+  >
+    <div class="mb-3">
+      <label for="title" class="form-label">Title</label>
+      <input
+        id="title"
+        name="listing[title]"
+        placeholder="Add a catchy title"
+        type="text"
+        class="form-control"
+        required
+      />
+      <div class="valid-feedback">Title Looks Good</div>
+    </div>
+
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea
+        id="description"
+        name="listing[description]"
+        class="form-control"
+        required
+        rows="3"
+      ></textarea>
+      <div class="invalid-feedback">Please enter short description</div>
+    </div>
+
+    <div class="mb-3">
+      <label for="image" class="form-label">Image Link</label>
+      <input
+        id="image"
+        name="listing[image][url]"
+        placeholder="enter image URL/Link"
+        type="text"
+        class="form-control"
+        required
+      />
+
+      <div class="invalid-feedback">Give valid URL</div>
+    </div>
+
+    <div class="price-country mb-3">
+      <div class="price">
+        <label for="price" class="form-label">Price</label>
+        <input
+          id="price"
+          name="listing[price]"
+          placeholder="1200"
+          type="number"
+          min="0"
+          class="form-control"
+          required
+        />
+        <div class="invalid-feedback">Please enter a valid price</div>
+      </div>
+
+      <div class="country">
+        <label for="country" class="form-label">Country</label>
+        <input
+          id="country"
+          name="listing[country]"
+          placeholder="India"
+          type="text"
+          class="form-control"
+          required
+        />
+      </div>
+      <div class="invalid-feedback">Country should be valid</div>
+    </div>
+
+    <div class="mb-3">
+      <label for="location" class="form-label">Location</label>
+      <input
+        id="location"
+        name="listing[location]"
+        placeholder="Jaipur, Rajasthan"
+        type="text"
+        class="form-control"
+      />
+      <div class="invalid-feedback">Location should be valid</div>
+    </div>
+
+    <button class="btn add-btn mt-4 mb-4">Add</button>
+  </form>
+</div> -->
+
+<% layout("layouts/boilerplate") %>
+
+<div class="listing-form">
+  <h3>Create a New Listing</h3>
+
+  <form
+    method="POST"
+    action="/listings"
+    novalidate
+    class="needs-validation"
+    enctype="multipart/form-data"
+  >
+    <div class="mb-3">
+      <label for="title" class="form-label">Title</label>
+      <input
+        id="title"
+        name="listing[title]"
+        placeholder="Add a catchy title"
+        type="text"
+        class="form-control"
+        required
+      />
+      <div class="valid-feedback">Title Looks Good</div>
+    </div>
+
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea
+        id="description"
+        name="listing[description]"
+        class="form-control"
+        required
+        rows="3"
+      ></textarea>
+      <div class="invalid-feedback">Please enter short description</div>
+    </div>
+
+    <div class="mb-3">
+      <label for="image" class="form-label">Upload Listing Image</label>
+      <input
+        id="image"
+        name="listing[image]"
+        type="file"
+        accept="image/*"
+        class="form-control"
+        required
+      />
+      <div class="invalid-feedback">Please upload an image</div>
+    </div>
+
+    <div class="price-country mb-3">
+      <div class="price">
+        <label for="price" class="form-label">Price</label>
+        <input
+          id="price"
+          name="listing[price]"
+          placeholder="1200"
+          type="number"
+          min="0"
+          class="form-control"
+          required
+        />
+        <div class="invalid-feedback">Please enter a valid price</div>
+      </div>
+
+      <div class="country">
+        <label for="country" class="form-label">Country</label>
+        <input
+          id="country"
+          name="listing[country]"
+          placeholder="India"
+          type="text"
+          class="form-control"
+          required
+        />
+        <div class="invalid-feedback">Country should be valid</div>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="location" class="form-label">Location</label>
+      <input
+        id="location"
+        name="listing[location]"
+        placeholder="Jaipur, Rajasthan"
+        type="text"
+        class="form-control"
+      />
+      <div class="invalid-feedback">Location should be valid</div>
+    </div>
+
+    <button class="btn add-btn mt-4 mb-4">Add</button>
+  </form>
+</div>
